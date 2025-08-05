@@ -12,9 +12,15 @@ const LandingPage = () => {
             <div className="flex items-center">
               <span className="text-xl font-bold text-indigo-600">Asset Sphere</span>
             </div>
+            {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-8">
-           
               <Link to="/login" className="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700">
+                Login
+              </Link>
+            </div>
+            {/* Mobile menu button */}
+            <div className="md:hidden flex items-center">
+              <Link to="/login" className="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 text-sm">
                 Login
               </Link>
             </div>

@@ -20,7 +20,7 @@ const User = () => {
   const fetchUsers = async () => {
     setLoading(true);
     try {
-      const response = await axios.get('${BASE_URL}/api/user', {
+      const response = await axios.get(`${BASE_URL}/api/user`, {
         withCredentials: true,
         headers: {
           'Authorization': `Bearer ${localStorage.getItem('pos-token')}`,
@@ -30,6 +30,10 @@ const User = () => {
       setUsers(response.data.users || []);
     } catch (error) {
       console.error('Error fetching users:', error);
+      if (error.response) {
+        console.error('Error response data:', error.response.data);
+        console.error('Error status:', error.response.status);
+      }
     } finally {
       setLoading(false);
     }

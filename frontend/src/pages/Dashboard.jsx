@@ -82,15 +82,15 @@ export const Dashboard = () => {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                       <div className="p-6 bg-gray-50 rounded-lg">
                         <h4 className="font-medium text-gray-900 mb-2">Email Us</h4>
-                        <p className="text-indigo-600">support@assetmanagement.com</p>
+                        <p className="text-indigo-600">sealmanash7@gmail.com</p>
                       </div>
                       <div className="p-6 bg-gray-50 rounded-lg">
                         <h4 className="font-medium text-gray-900 mb-2">Call Us</h4>
-                        <p className="text-indigo-600">+1 (555) 123-4567</p>
+                        <p className="text-indigo-600"></p>+91 7429825208
                       </div>
                       <div className="p-6 bg-gray-50 rounded-lg">
                         <h4 className="font-medium text-gray-900 mb-2">Office</h4>
-                        <p className="text-gray-600">123 Asset ,Guwahati</p>
+                        <p className="text-gray-600">Guwahati</p>
                       </div>
                     </div>
                   </div>
