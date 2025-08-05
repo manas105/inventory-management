@@ -1,0 +1,13 @@
+import express from "express";
+import { addCategory, getCategories, updateCategory, deleteCategory } from '../controllers/CategoryController.js';
+import authMiddleware from '../middleware/authMiddleware.js';
+
+const router = express.Router();
+
+// Add a new category
+router.post("/add", authMiddleware, addCategory);
+router.get("/", authMiddleware, getCategories);
+router.put("/:id", authMiddleware, updateCategory);
+router.delete("/:id", authMiddleware, deleteCategory);
+
+export default router;
