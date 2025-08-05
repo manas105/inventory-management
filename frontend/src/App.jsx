@@ -8,7 +8,7 @@ import LandingPage from './pages/LandingPage';
 import { Dashboard } from './pages/Dashboard';
 import Categories from './components/Categories';
 import User from './components/User';
-import Profile from './pages/Profile';
+import Profile from './pages/profile';
 import Footer from './components/Footer';
 // Admin pages
 import AddAsset from './pages/AddAsset';

@@ -1,7 +1,9 @@
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import { BASE_URL } from '../api/api';
+import { getAuthHeaders } from '../api/authService';
 
 const Profile = () => {
   const { user, login } = useAuth();
@@ -62,13 +64,14 @@ const Profile = () => {
       }
 
       const response = await axios.put(
-        'http://localhost:3000/api/user/profile',
+        `${BASE_URL}/api/user/profile`,
         updateData,
         {
           headers: {
-            'Authorization': `Bearer ${localStorage.getItem('pos-token')}`,
+            ...getAuthHeaders(),
             'Content-Type': 'application/json',
           },
+          withCredentials: true,
         }
       );
 
