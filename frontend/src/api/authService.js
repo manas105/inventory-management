@@ -1,3 +1,5 @@
+import { BASE_URL } from './api';
+
 // Get the authentication token from localStorage
 export const getAuthToken = () => {
   return localStorage.getItem('pos-token');
@@ -39,5 +41,5 @@ export const logout = () => {
   localStorage.removeItem('pos-token');
   localStorage.removeItem('pos-user');
   // Redirect to login page
-  window.location.href = '/login';
+  window.location.href = `${BASE_URL}/login`;
 };

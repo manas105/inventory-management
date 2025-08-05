@@ -1,16 +1,16 @@
 import axios from 'axios';
 import { getAuthHeaders } from './authService';
+import { BASE_URL } from './api';
 
 // Add new asset
 export const addAsset = async (assetData) => {
-  const response = await axios.post(API_URL, assetData, {
+  const response = await axios.post(`${BASE_URL}/api/assets`, assetData, {
     headers: getAuthHeaders(),
     withCredentials: true
   });
   return response.data;
 };
-
-const API_URL = 'http://localhost:3000/api/assets';
+const API_URL = '${BASE_URL}/api/assets';
 
 export const getAssets = async () => {
   try {

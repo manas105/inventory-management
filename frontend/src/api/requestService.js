@@ -1,7 +1,8 @@
 import axios from 'axios';
 import { getAuthHeaders } from './authService';
 
-const API_URL = 'http://localhost:3000/api/requests';
+import { BASE_URL } from './api';
+const API_URL = BASE_URL + '/api/requests';
 
 export const getRequests = async () => {
   try {

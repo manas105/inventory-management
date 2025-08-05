@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { BASE_URL } from '../api/api';
 
 const User = () => {
   const [formData, setFormData] = useState({
@@ -19,7 +20,7 @@ const User = () => {
   const fetchUsers = async () => {
     setLoading(true);
     try {
-      const response = await axios.get('http://localhost:3000/api/user', {
+      const response = await axios.get('${BASE_URL}/api/user', {
         withCredentials: true,
         headers: {
           'Authorization': `Bearer ${localStorage.getItem('pos-token')}`,
@@ -48,7 +49,7 @@ const User = () => {
       if (editUserId) {
         // Update user
         response = await axios.put(
-          `http://localhost:3000/api/user/${editUserId}`,
+          `${BASE_URL}/api/user/${editUserId}`,
           formData,
           {
             withCredentials: true,
@@ -61,7 +62,7 @@ const User = () => {
       } else {
         // Add new user
         response = await axios.post(
-          `http://localhost:3000/api/user/add`,
+          `${BASE_URL}/api/user/add`,
           formData,
           {
             withCredentials: true,
@@ -116,7 +117,7 @@ const User = () => {
     if (!confirmDelete) return;
 
     try {
-      const response = await axios.delete(`http://localhost:3000/api/user/${id}`, {
+      const response = await axios.delete(`${BASE_URL}/api/user/${id}`, {
         withCredentials: true,
         headers: {
           'Authorization': `Bearer ${localStorage.getItem('pos-token')}`,
