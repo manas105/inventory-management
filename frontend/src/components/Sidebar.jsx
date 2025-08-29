@@ -148,7 +148,7 @@ export const Sidebar = () => {
                 <button
                   onClick={item.onClick}
                   disabled={isLoggingOut}
-                  className="flex items-center w-full p-3 text-left text-gray-300 hover:bg-gray-700 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex items-center w-full p-3 text-left text-gray-300 hover:bg-blue-600 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <span className="mr-3">
                     {isLoggingOut && item.name === 'Log Out' ? (
@@ -162,9 +162,12 @@ export const Sidebar = () => {
               ) : (
                 <NavLink
                   to={item.path}
+                  end={item.path.endsWith('dashboard')}
                   className={({ isActive }) =>
-                    `flex items-center p-3 text-gray-300 hover:bg-gray-700 rounded-md transition-colors ${
-                      isActive ? 'bg-gray-700' : ''
+                    `flex items-center p-3 rounded-md transition-colors ${
+                      isActive 
+                        ? 'bg-blue-600 text-white' 
+                        : 'text-gray-300 hover:bg-blue-600'
                     }`
                   }
                 >

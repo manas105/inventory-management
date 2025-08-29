@@ -206,10 +206,14 @@ const ViewRequest = () => {
       </div>
 
       {isModalOpen && selectedRequest && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-lg p-6 max-w-md w-full">
-            <div className="flex justify-between items-start mb-4">
-              <h2 className="text-xl font-bold">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4">
+          <div 
+            className="bg-white rounded-lg w-full max-w-md max-h-[90vh] flex flex-col shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header */}
+            <div className="flex justify-between items-center p-4 border-b">
+              <h2 className="text-xl font-semibold text-gray-800">
                 {action === 'view' ? 'Request Details' : 
                  action === 'approve' ? 'Approve Request' : 'Reject Request'}
               </h2>
@@ -218,92 +222,134 @@ const ViewRequest = () => {
                   setIsModalOpen(false);
                   setNotes('');
                 }}
-                className="text-gray-500 hover:text-gray-700"
+                className="text-gray-500 hover:bg-gray-100 p-1 rounded-full"
+                aria-label="Close"
               >
-                ✕
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
               </button>
             </div>
             
-            <div className="space-y-3 mb-4">
-              <p><span className="font-medium">Asset:</span> {selectedRequest.assetName}</p>
-              <p><span className="font-medium">Requester:</span> {selectedRequest.requester?.name || 'N/A'}</p>
-              <p><span className="font-medium">Type:</span> {selectedRequest.requestType}</p>
-              <p><span className="font-medium">Priority:</span> 
-                <span className={`ml-2 px-2 py-1 text-xs rounded-full ${priorityBadges[selectedRequest.priority] || 'bg-gray-100'}`}>
-                  {selectedRequest.priority}
-                </span>
-              </p>
-              <p><span className="font-medium">Status:</span> 
-                <span className={`ml-2 px-2 py-1 text-xs rounded-full ${statusBadges[selectedRequest.status] || 'bg-gray-100'}`}>
-                  {selectedRequest.status}
-                </span>
-              </p>
-              <p><span className="font-medium">Description:</span> {selectedRequest.description}</p>
-              
-              {selectedRequest.notes && selectedRequest.notes.length > 0 && (
-                <div className="mt-2">
-                  <p className="font-medium">Notes:</p>
-                  <ul className="list-disc pl-5 mt-1 space-y-1">
-                    {selectedRequest.notes.map((note, index) => (
-                      <li key={index} className="text-sm text-gray-600">
-                        {note.text} 
-                        <span className="text-xs text-gray-400 ml-2">
-                          {new Date(note.createdAt).toLocaleString()}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
+            {/* Content */}
+            <div className="p-6 overflow-y-auto flex-1">
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-semibold text-gray-500 mb-1">Asset</label>
+                  <p className="text-gray-800">{selectedRequest.assetName}</p>
+                </div>
+                
+                <div>
+                  <label className="block text-sm font-semibold text-gray-500 mb-1">Requester</label>
+                  <p className="text-gray-800">{selectedRequest.requester?.name || 'N/A'}</p>
+                </div>
+                
+                <div>
+                  <label className="block text-sm font-semibold text-gray-500 mb-1">Type</label>
+                  <p className="text-gray-800">{selectedRequest.requestType}</p>
+                </div>
+                
+                <div className="flex items-center space-x-4">
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-500 mb-1">Priority</label>
+                    <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${
+                      selectedRequest.priority === 'High' ? 'bg-red-100 text-red-800' :
+                      selectedRequest.priority === 'Medium' ? 'bg-yellow-100 text-yellow-800' :
+                      'bg-green-100 text-green-800'
+                    }`}>
+                      {selectedRequest.priority}
+                    </span>
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-500 mb-1">Status</label>
+                    <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${
+                      selectedRequest.status === 'Approved' ? 'bg-green-100 text-green-800' :
+                      selectedRequest.status === 'Rejected' ? 'bg-red-100 text-red-800' :
+                      selectedRequest.status === 'In Progress' ? 'bg-blue-100 text-blue-800' :
+                      'bg-yellow-100 text-yellow-800'
+                    }`}>
+                      {selectedRequest.status}
+                    </span>
+                  </div>
+                </div>
+                
+                <div>
+                  <label className="block text-sm font-semibold text-gray-500 mb-1">Description</label>
+                  <p className="text-gray-800 bg-gray-50 p-3 rounded-md">{selectedRequest.description}</p>
+                </div>
+                
+                {selectedRequest.notes && selectedRequest.notes.length > 0 && (
+                  <div className="mt-4">
+                    <h4 className="text-sm font-semibold text-gray-700 mb-3">Activity Log</h4>
+                    <div className="space-y-4 border-l-2 border-gray-200 pl-4">
+                      {selectedRequest.notes.map((note, index) => (
+                        <div key={index} className="relative pl-4">
+                          <div className="absolute w-2 h-2 bg-blue-500 rounded-full -left-1 top-2"></div>
+                          <div className="bg-gray-50 p-3 rounded-lg">
+                            <p className="text-gray-800 text-sm">{note.text}</p>
+                            <p className="text-xs text-gray-500 mt-1">
+                              {new Date(note.createdAt).toLocaleString()}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {(action === 'approve' || action === 'reject') && (
+                <div className="mt-4">
+                  <label className="block text-sm font-semibold text-gray-500 mb-1">
+                    {action === 'approve' ? 'Approval Notes' : 'Rejection Reason'}
+                  </label>
+                  <textarea
+                    className="w-full px-3 py-2 border rounded-md text-sm text-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    rows="3"
+                    value={notes}
+                    onChange={(e) => setNotes(e.target.value)}
+                    placeholder={action === 'approve' 
+                      ? 'Add any notes about this approval...' 
+                      : 'Please provide a reason for rejection...'}
+                  />
                 </div>
               )}
-            </div>
 
-            {(action === 'approve' || action === 'reject') && (
-              <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  {action === 'approve' ? 'Approval Notes' : 'Rejection Reason'}
-                </label>
-                <textarea
-                  className="w-full px-3 py-2 border rounded-md"
-                  rows="3"
-                  value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
-                  placeholder={action === 'approve' 
-                    ? 'Add any notes about this approval...' 
-                    : 'Please provide a reason for rejection...'}
-                />
+              {/* Footer */}
+              <div className="mt-6 pt-4 border-t border-gray-200">
+                <div className="flex justify-end space-x-3">
+                  {action === 'approve' && (
+                    <button
+                      onClick={() => handleStatusUpdate(selectedRequest._id, 'Approved')}
+                      className="px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-md hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                      disabled={!notes.trim()}
+                    >
+                      Approve Request
+                    </button>
+                  )}
+                  
+                  {action === 'reject' && (
+                    <button
+                      onClick={() => handleStatusUpdate(selectedRequest._id, 'Rejected')}
+                      className="px-4 py-2 bg-red-600 text-white text-sm font-medium rounded-md hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                      disabled={!notes.trim()}
+                    >
+                      Reject Request
+                    </button>
+                  )}
+                  
+                  <button
+                    onClick={() => {
+                      setIsModalOpen(false);
+                      setNotes('');
+                    }}
+                    className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
+                  >
+                    Close
+                  </button>
+                </div>
               </div>
-            )}
-
-            <div className="flex justify-end space-x-2">
-              <button
-                onClick={() => {
-                  setIsModalOpen(false);
-                  setNotes('');
-                }}
-                className="px-4 py-2 border rounded-md text-gray-700 hover:bg-gray-50"
-              >
-                Close
-              </button>
-              
-              {action === 'approve' && (
-                <button
-                  onClick={() => handleStatusUpdate(selectedRequest._id, 'Approved')}
-                  className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700"
-                  disabled={!notes.trim()}
-                >
-                  Confirm Approval
-                </button>
-              )}
-              
-              {action === 'reject' && (
-                <button
-                  onClick={() => handleStatusUpdate(selectedRequest._id, 'Rejected')}
-                  className="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700"
-                  disabled={!notes.trim()}
-                >
-                  Confirm Rejection
-                </button>
-              )}
             </div>
           </div>
         </div>
